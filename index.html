@@ -1,76 +1,80 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Retro Birthday Console</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-</head>
-<body>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
     <div class="console-body">
-        <div class="screen-frame">
-            <div class="power-indicator"></div>
-            <div class="screen-border">
-                <div class="screen" id="main-screen">
-                    <div class="scanlines"></div>
-                    <div id="content" class="content">
-                        <!-- Content injected by JS -->
-                        <div class="boot-sequence" id="boot-sequence">
-                            <p>BOOTING SYSTEM...</p>
-                            <p>CHECKING MEMORY... OK</p>
-                            <p>LOADING CAKE_V1.0... OK</p>
-                            <p class="blink">PRESS START</p>
-                        </div>
-                    </div>
-                </div>
+      <div class="screen-frame">
+        <div class="power-indicator"></div>
+        <div class="screen-border">
+          <div class="screen" id="main-screen">
+            <div class="scanlines"></div>
+            <div id="content" class="content">
+              <!-- Content injected by JS -->
+              <div class="boot-sequence" id="boot-sequence">
+                <p>BOOTING SYSTEM...</p>
+                <p>CHECKING MEMORY... OK</p>
+                <p>LOADING CAKE_V1.0... OK</p>
+                <p class="blink">PRESS START</p>
+              </div>
             </div>
-            <div class="brand">NINTENDO-ISH</div>
+          </div>
+        </div>
+        <div class="brand">NINTENDO-ISH</div>
+      </div>
+
+      <div class="controls-area">
+        <div class="d-pad-container">
+          <div class="d-pad">
+            <div class="d-up d-btn" data-key="ArrowUp"></div>
+            <div class="d-right d-btn" data-key="ArrowRight"></div>
+            <div class="d-down d-btn" data-key="ArrowDown"></div>
+            <div class="d-left d-btn" data-key="ArrowLeft"></div>
+            <div class="d-center"></div>
+          </div>
         </div>
 
-        <div class="controls-area">
-            <div class="d-pad-container">
-                <div class="d-pad">
-                    <div class="d-up d-btn" data-key="ArrowUp"></div>
-                    <div class="d-right d-btn" data-key="ArrowRight"></div>
-                    <div class="d-down d-btn" data-key="ArrowDown"></div>
-                    <div class="d-left d-btn" data-key="ArrowLeft"></div>
-                    <div class="d-center"></div>
-                </div>
-            </div>
+        <div class="action-buttons">
+          <div class="btn-wrapper">
+            <div class="btn-round" data-key="b" id="btn-b"></div>
+            <label>B</label>
+          </div>
+          <div class="btn-wrapper">
+            <div class="btn-round" data-key="a" id="btn-a"></div>
+            <label>A</label>
+          </div>
+        </div>
+      </div>
 
-            <div class="action-buttons">
-                <div class="btn-wrapper">
-                    <div class="btn-round" data-key="b" id="btn-b"></div>
-                    <label>B</label>
-                </div>
-                <div class="btn-wrapper">
-                    <div class="btn-round" data-key="a" id="btn-a"></div>
-                    <label>A</label>
-                </div>
-            </div>
+      <div class="meta-controls">
+        <div class="pill-btn-wrapper">
+          <div class="pill-btn" data-key="Select"></div>
+          <label>SELECT</label>
         </div>
+        <div class="pill-btn-wrapper">
+          <div class="pill-btn" data-key="Enter" id="btn-start"></div>
+          <label>START</label>
+        </div>
+      </div>
 
-        <div class="meta-controls">
-            <div class="pill-btn-wrapper">
-                <div class="pill-btn" data-key="Select"></div>
-                <label>SELECT</label>
-            </div>
-            <div class="pill-btn-wrapper">
-                <div class="pill-btn" data-key="Enter" id="btn-start"></div>
-                <label>START</label>
-            </div>
-        </div>
-        
-        <div class="speaker-grill">
-            <div class="slot"></div>
-            <div class="slot"></div>
-            <div class="slot"></div>
-            <div class="slot"></div>
-            <div class="slot"></div>
-            <div class="slot"></div>
-        </div>
+      <div class="speaker-grill">
+        <div class="slot"></div>
+        <div class="slot"></div>
+        <div class="slot"></div>
+        <div class="slot"></div>
+        <div class="slot"></div>
+        <div class="slot"></div>
+      </div>
+      <div class="footer-credit">MADE BY DHAFA</div>
     </div>
     <script src="script.js"></script>
-</body>
+  </body>
 </html>
