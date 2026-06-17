@@ -475,7 +475,7 @@ async function startCamera() {
   document.getElementById("cam-gallery").onclick = () => { showGallery(); };
 
   try {
-    if (!stream) stream = await navigator.mediaDevices.getUserMedia({video: { facingMode: "environment" }, audio:false});
+    if (!stream) stream = await navigator.mediaDevices.getUserMedia({video: { facingMode: "user" }, audio:false});
     const v = document.getElementById("camera-feed");
     if (v) v.srcObject = stream;
   } catch(e) {
@@ -503,7 +503,14 @@ function takePhoto() {
   c.width=v.videoWidth;c.height=v.videoHeight;
   const ctx=c.getContext("2d");
   ctx.filter=getComputedStyle(v).filter;
+  
+  // Flip context horizontally to un-mirror the saved photo
+  ctx.save();
+  ctx.translate(c.width, 0);
+  ctx.scale(-1, 1);
   ctx.drawImage(v,0,0,c.width,c.height);
+  ctx.restore();
+  
   photos.push(c.toDataURL("image/png"));
   playSound("shutter");
 
