@@ -3,78 +3,47 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Retro Birthday Console</title>
+    <title>Happy Birthday</title>
     <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
     <link
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
-    <div class="console-body">
-      <div class="screen-frame">
-        <div class="power-indicator"></div>
-        <div class="screen-border">
-          <div class="screen" id="main-screen">
-            <div class="scanlines"></div>
-            <div id="content" class="content">
-              <!-- Content injected by JS -->
-              <div class="boot-sequence" id="boot-sequence">
-                <p>BOOTING SYSTEM...</p>
-                <p>CHECKING MEMORY... OK</p>
-                <p>LOADING CAKE_V1.0... OK</p>
-                <p class="blink">PRESS START</p>
-              </div>
-            </div>
-          </div>
+    <div class="app-container">
+      <!-- Status Bar -->
+      <div class="status-bar">
+        <div class="status-left">
+          <span id="status-time">20:36</span>
         </div>
-        <div class="brand">NINTENDO-ISH</div>
-      </div>
-
-      <div class="controls-area">
-        <div class="d-pad-container">
-          <div class="d-pad">
-            <div class="d-up d-btn" data-key="ArrowUp"></div>
-            <div class="d-right d-btn" data-key="ArrowRight"></div>
-            <div class="d-down d-btn" data-key="ArrowDown"></div>
-            <div class="d-left d-btn" data-key="ArrowLeft"></div>
-            <div class="d-center"></div>
-          </div>
-        </div>
-
-        <div class="action-buttons">
-          <div class="btn-wrapper">
-            <div class="btn-round" data-key="b" id="btn-b"></div>
-            <label>B</label>
-          </div>
-          <div class="btn-wrapper">
-            <div class="btn-round" data-key="a" id="btn-a"></div>
-            <label>A</label>
+        <div class="status-right">
+          <svg class="status-icon" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+            <path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/>
+          </svg>
+          <div class="battery-icon">
+            <div class="battery-level"></div>
           </div>
         </div>
       </div>
 
-      <div class="meta-controls">
-        <div class="pill-btn-wrapper">
-          <div class="pill-btn" data-key="Select"></div>
-          <label>SELECT</label>
-        </div>
-        <div class="pill-btn-wrapper">
-          <div class="pill-btn" data-key="Enter" id="btn-start"></div>
-          <label>START</label>
+      <!-- Main Screen -->
+      <div class="screen" id="main-screen">
+        <div id="content" class="content">
+          <!-- Lock Screen (initial) -->
+          <div class="lock-screen" id="lock-screen">
+            <div class="lock-time" id="lock-time">20:36</div>
+            <div class="lock-date" id="lock-date">Tuesday, June 17</div>
+            <div class="lock-hint">tap anywhere to unlock</div>
+          </div>
         </div>
       </div>
-
-      <div class="speaker-grill">
-        <div class="slot"></div>
-        <div class="slot"></div>
-        <div class="slot"></div>
-        <div class="slot"></div>
-        <div class="slot"></div>
-        <div class="slot"></div>
-      </div>
-      <div class="footer-credit">MADE BY DHAFA</div>
     </div>
+
     <script src="script.js"></script>
   </body>
 </html>
