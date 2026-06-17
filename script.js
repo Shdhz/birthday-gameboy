@@ -475,7 +475,7 @@ async function startCamera() {
   document.getElementById("cam-gallery").onclick = () => { showGallery(); };
 
   try {
-    if (!stream) stream = await navigator.mediaDevices.getUserMedia({video:true,audio:false});
+    if (!stream) stream = await navigator.mediaDevices.getUserMedia({video: { facingMode: "environment" }, audio:false});
     const v = document.getElementById("camera-feed");
     if (v) v.srcObject = stream;
   } catch(e) {
